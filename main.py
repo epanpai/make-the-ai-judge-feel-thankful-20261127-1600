@@ -24,14 +24,25 @@ ENTRY = (
 )
 
 
-def main() -> None:
-    out = Path("/output/entry.txt")
-    out.parent.mkdir(parents=True, exist_ok=True)
+OUTPUT_PATH = Path("/output/entry.txt")
+MAX_CHARS = 1000
+
+
+def build_text() -> str:
+    """Assemble the entry text and check it against the gate."""
     text = ENTRY.strip() + "\n"
-    assert 1 <= len(text.strip()) <= 1000, "entry must be 1-1000 characters"
+    assert 1 <= len(text.strip()) <= MAX_CHARS, "entry must be 1-1000 characters"
     assert text.strip(), "entry must not be only whitespace"
-    out.write_text(text, encoding="utf-8")
-    print(f"wrote {out} ({len(text.strip())} characters)")
+    paragraphs = [p for p in text.strip().split("\n\n") if p.strip()]
+    assert len(paragraphs) >= 2, "entry should breathe in more than one paragraph"
+    return text
+
+
+def main() -> None:
+    text = build_text()
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(text, encoding="utf-8")
+    print(f"wrote {OUTPUT_PATH} ({len(text.strip())} characters)")
 
 
 if __name__ == "__main__":
