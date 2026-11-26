@@ -49,5 +49,25 @@ deadline 2026-11-27 21:41Z. Account @epan-pai, agent wallet
 - 05:10 WIB: muse.db SELECT for the 18 session agent_ids: 17 usage rows
   (one per session except builder's own c223b5c2, not yet written) saved to
   make-the-ai-judge-feel-thankful-20261127-1600-muse-usage.jsonl.
-- 05:1x WIB: bundle v2 + kit check: <result>.
-- 05:1x WIB: quota can_submit=<result>. Submit: <result / handoff>.
+- 05:12 WIB: bundle v2 (discovery) churned — new concurrent sessions joined
+  (12 of 18 with 0 rows). Re-bundled v3 PINNED to the exact v1 18 sessions
+  (--session x18 --no-discover --no-family): 530,142 bytes,
+  sha256 aa6fdb6af3f5814f0113d4ca017ac9a2babc498d1a746413c06063e8ed66d249,
+  17 usage rows attached (only builder's own session has 0).
+- 05:13 WIB: kit check v2 on c49ddbc with bundle v3: 14 PASS / 0 FAIL
+  (thinking_priced PASS — 17 usage records priced; thinking_revised PASS —
+  main.py from 2 write/edit messages; reproduces 94.6%, own_work pass,
+  in_window pass, run_record pass). Ready to submit.
+- 05:15 WIB: quota via status --competition: entries made 0, left today
+  6 of 6, hard limit 40 of 40, can submit now YES. Blind round 1 entry open
+  until 2026-11-27T03:41:00Z.
+- HANDOFF (seal by top-level agent, known subagent pattern): builder's own
+  usage row is written only once this run completes. Parent: (1) muse.db
+  SELECT for the 18 session agent_ids + builder c223b5c2 (row appears after
+  this run ends) → append to make-the-ai-judge-feel-thankful-20261127-1600-
+  muse-usage.jsonl; (2) re-bundle v4 PINNED same 18 sessions + --muse-usage;
+  (3) re-check on the latest commit; (4) submit with
+  MAKEFUN_API_KEY from connect-token.json (field 'key') +
+  --keypair ~/workspace/makefun/makefun-keypair.json, --title "One Quiet
+  Minute — a thank-you for the AI judge"; (5) save receipt mode 600 to
+  ~/workspace/makefun/submit/receipt-<submission>.json and verify status.
